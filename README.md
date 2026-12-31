@@ -96,10 +96,11 @@ is where plain Pawn pays off:
   almost nothing by itself.
 
 > [!NOTE]
-> I am also testing SSI, and in hooks it would beat both, so it does not really matter.
+> I am also testing [SSI][ssi], and in hooks it would beat both, so it does not really matter.
 
 [pawnplus]: https://github.com/IS4Code/PawnPlus
 [ysi]: https://github.com/pawn-lang/YSI-Includes
+[ssi]: https://github.com/imshooter/SSI
 [pp_hooks]: https://github.com/itsneufox/pp_hooks
 [pp_foreach]: https://github.com/itsneufox/pp_foreach
 [pawnjit]: https://github.com/1therealcloud/PawnJIT

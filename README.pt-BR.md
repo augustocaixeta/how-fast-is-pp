@@ -95,10 +95,11 @@ máquina. É aí que o Pawn puro compensa:
   quase não trabalha.
 
 > [!NOTE]
-> Também estou testando o SSI, e em hooks ele ganharia dos dois, então tanto faz.
+> Também estou testando o [SSI][ssi], e em hooks ele ganharia dos dois, então tanto faz.
 
 [pawnplus]: https://github.com/IS4Code/PawnPlus
 [ysi]: https://github.com/pawn-lang/YSI-Includes
+[ssi]: https://github.com/imshooter/SSI
 [pp_hooks]: https://github.com/itsneufox/pp_hooks
 [pp_foreach]: https://github.com/itsneufox/pp_foreach
 [pawnjit]: https://github.com/1therealcloud/PawnJIT
