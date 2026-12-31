@@ -95,6 +95,9 @@ is where plain Pawn pays off:
 - The hooked native is `SetPlayerHealth`, on a player who is not connected, so it does
   almost nothing by itself.
 
+> [!NOTE]
+> I am also testing SSI, and in hooks it would beat both, so it does not really matter.
+
 [pawnplus]: https://github.com/IS4Code/PawnPlus
 [ysi]: https://github.com/pawn-lang/YSI-Includes
 [pp_hooks]: https://github.com/itsneufox/pp_hooks

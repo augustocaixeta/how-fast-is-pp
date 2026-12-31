@@ -94,6 +94,9 @@ máquina. É aí que o Pawn puro compensa:
 - A native com hook é `SetPlayerHealth`, em um jogador que não está conectado, então ela
   quase não trabalha.
 
+> [!NOTE]
+> Também estou testando o SSI, e em hooks ele ganharia dos dois, então tanto faz.
+
 [pawnplus]: https://github.com/IS4Code/PawnPlus
 [ysi]: https://github.com/pawn-lang/YSI-Includes
 [pp_hooks]: https://github.com/itsneufox/pp_hooks
