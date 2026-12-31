@@ -49,7 +49,7 @@ the calls of every script on the server, and y_hooks only those of its own scrip
 
 Here it is 1,000 loops over a list of 1,000 values.
 
-| Loop                                                   | What it walks          | Time   |
+| Loop                                                   | What it walks          |   Time |
 | ------------------------------------------------------ | ---------------------- | -----: |
 | `foreach (new i : Iterator)`, [pp_foreach][pp_foreach] | An array of the script |  33 ms |
 | `foreach (new i : Iterator)`, YSI                      | An array of the script |  45 ms |
@@ -61,9 +61,31 @@ The normal loop of pp_foreach is the fastest, and it is plain Pawn. PawnPlus onl
 the last three, where each step calls its natives. YSI does not walk those without extra
 code.
 
+## With Pawn Kernel
+
+[Pawn Kernel][pawn-kernel] is a component of mine that runs the scripts as machine code. It
+is where plain Pawn pays off:
+
+| 1,000 loops over 1,000 values | Without it | With Pawn Kernel | Difference |
+| ----------------------------- | ---------: | ---------------: | ---------: |
+| Normal loop of pp_foreach     |      33 ms |           1.6 ms |   21 times |
+| YSI                           |      45 ms |           1.7 ms |   27 times |
+
+- The first column is the 32-bit server of the tables above. Pawn Kernel is only for the
+  64-bit one and PawnPlus only for the 32-bit one, so they do not run together.
+- pp_foreach ran without the plugin, with `PP_FOREACH_NO_PLAYERS`,
+  `PP_FOREACH_NO_VEHICLES` and `PP_FOREACH_NO_ACTORS`.
+- y_hooks is missing because it stops with an error when a script starts on the 64-bit
+  server, with or without Pawn Kernel.
+- A JIT speeds up what is written in Pawn. The hooks of pp_hooks and the loops over `List`,
+  `Map` and `Pool` spend their time inside PawnPlus, which is why PawnJIT does not help
+  them.
+
 ## How it was measured
 
 - open.mp 1.6.7 for Windows, 32-bit, with scripts compiled with `-d3`.
+- For Pawn Kernel 1.3.0, the 64-bit server, which is an automatic build of open.mp and has
+  no release yet.
 - PawnPlus 1.6, pp_hooks 2.3.0, pp_foreach 1.2.0, YSI 5.10.0006 and the [PawnJIT][pawnjit]
   build of November 25, 2026.
 - PawnPlus was only loaded for its own columns.
@@ -78,3 +100,4 @@ code.
 [pp_hooks]: https://github.com/itsneufox/pp_hooks
 [pp_foreach]: https://github.com/itsneufox/pp_foreach
 [pawnjit]: https://github.com/1therealcloud/PawnJIT
+[pawn-kernel]: https://github.com/augustocaixeta/pawn-kernel
